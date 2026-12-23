@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전성분 수출 마감 검사기</title>
+<meta name="description" content="Check a cosmetics ingredient list against EU and US rules, with start dates and last sale dates. 화장품 전성분 EU·미국 규정 검사.">
+<meta name="claude:search" content="A checker for cosmetic ingredient lists (INCI) against EU annexes II to VI, FDA, California and Washington rules. Paste one formula or a whole product table and see what is banned, over the limit or needs a label change, with the date each rule starts and the last day old stock may be sold. Rose and white page in Korean and English, with a deadline timeline. Also: INCI compliance checker, cosmetics regulation screening tool.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0a12);--ink:light-dark(#2b0f1c,#fbe9ea);--rose:light-dark(#f6c9c4,#4a1a2a);--panel:light-dark(#fff,#2a111b);--mute:light-dark(#6d4d59,#cfa9b2);--line:light-dark(#e6cfd2,#53303d);--ban:light-dark(#c2002b,#ff7d90);--over:light-dark(#a83d00,#ffa268);--check:light-dark(#7a5200,#f0c25a);--label:light-dark(#1b4f9c,#9cc3ff);--ok:light-dark(#2f5d50,#9ad8c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.rose{background:var(--rose)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}header b{font-size:18px}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(23px,3vw,32px);line-height:1.25;margin:0 0 14px;letter-spacing:-.01em}h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}.small{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,2.5vw,32px);align-items:start}
+.card{background:var(--panel);border-radius:6px;padding:clamp(16px,2vw,26px)}
+label{font-weight:500}textarea{display:block;width:100%;min-height:270px;margin:8px 0 14px;padding:14px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
+input[type=text]{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
+.opts{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:12px}.opts label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:400}.opts input{width:20px;height:20px;accent-color:var(--ban)}
+button,.btn{font:inherit;font-weight:500;line-height:1.2;min-height:44px;padding:10px 18px;border-radius:4px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.main,.btn.main{background:var(--ink);color:var(--bg)}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+:focus-visible{outline:3px solid var(--label);outline-offset:2px}a{color:inherit}
+.marks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}.marks div{border-top:4px solid;padding-top:8px}.marks b{display:block;font-size:clamp(20px,2.4vw,27px);line-height:1.25}
+.ban{color:var(--ban)}.over{color:var(--over)}.check{color:var(--check)}.label{color:var(--label)}.ok{color:var(--ok)}
+.line{list-style:none;margin:0;padding:0}.line li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}.line time{font-weight:700;font-variant-numeric:tabular-nums}.line time span{display:block;font-weight:400;font-size:14px;color:var(--mute)}.line p{margin:0}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-weight:500;color:var(--mute);padding:8px 14px 8px 0;border-bottom:2px solid var(--ink)}td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:500;overflow-wrap:break-word}@media(min-width:861px){#rows td:first-child{min-width:180px}#rows td:last-child{min-width:170px}}
+td b{white-space:nowrap}summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:28px}details p{font-size:14px;white-space:pre-line;margin:6px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+#say{min-height:24px}
+@media(max-width:860px){.two,.three{grid-template-columns:minmax(0,1fr)}textarea{min-height:190px}}
+@media(max-width:600px){.line li{grid-template-columns:104px minmax(0,1fr);gap:12px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td:empty{display:none}}
+@media print{.noprint{display:none!important}.band{padding:12px 0}.rose{background:none}details>*{display:block}}
+</style>
+</head>
+<body>
+<div class="band rose"><div class="in">
+<header><b><span data-t="brand"></span> <span id="beta" class="small" data-t="beta" hidden></span></b><button id="lang" class="noprint"></button></header>
+<h1 data-t="h1"></h1><p data-t="lead" class="noprint"></p>
+<div class="two">
+<section class="card noprint"><label for="src" data-t="paste"></label>
+<textarea id="src" spellcheck="false"></textarea>
+<div class="opts"><label><input type="checkbox" id="rinse"><span data-t="rinse"></span></label><label><input type="checkbox" id="sunscreen"><span data-t="sun"></span></label><label><input type="checkbox" id="dye"><span data-t="dye"></span></label></div>
+<div class="row"><button class="main" id="go" data-t="go"></button><button id="clear" data-t="clear"></button></div>
+<p class="small" style="margin-top:14px" data-t="private"></p></section>
+<section class="card" aria-live="polite"><div class="marks" id="marks"></div><h3 data-t="dl"></h3><ol class="line" id="line"></ol></section>
+</div></div></div>
+
+<div class="band"><div class="in">
+<h2 id="count"></h2><div class="tabs noprint" id="tabs"></div>
+<div class="scroll"><table class="stack"><thead><tr><th data-t="c1"></th><th data-t="c2"></th><th data-t="c3"></th><th data-t="c4"></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="unk"></div>
+<div class="row noprint" style="margin-top:18px"><button id="copy" data-t="copy"></button><button id="print" data-t="print"></button><span id="say" role="status"></span></div>
+</div></div>
+
+<div class="band rose noprint"><div class="in"><h2 data-t="bh"></h2><p data-t="bp"></p>
+<div class="two"><section class="card"><label for="csv" data-t="bl"></label><textarea id="csv" spellcheck="false" style="min-height:180px"></textarea>
+<div class="row"><input type="file" id="file" accept=".csv,.tsv,.txt" hidden><button id="pick" data-t="pick"></button><button class="main" id="run" data-t="run"></button></div></section>
+<section class="card"><div class="scroll"><table><thead><tr><th data-t="b1"></th><th>EU</th><th data-t="us"></th><th data-t="b3"></th></tr></thead><tbody id="brows"></tbody></table></div>
+<div class="row" style="margin-top:14px"><button id="bcopy" data-t="copy"></button><button id="bdown" data-t="down"></button><span id="bsay" role="status"></span></div></section></div>
+<div id="pay" hidden style="margin-top:20px"><div class="row"><a id="buy" class="btn main" data-t="buy"></a><input type="text" id="key" style="max-width:320px" autocomplete="off"><button id="act" data-t="act"></button><span id="ksay" role="status"></span></div></div>
+</div></div>
+
+<div class="band"><div class="in"><h2 data-t="sh"></h2><div class="three" id="srcs"></div>
+<p id="fb" class="small noprint" style="margin-top:24px" hidden><a id="fblink" data-t="fb" target="_blank" rel="noopener"></a></p>
+<p class="small" style="margin-top:24px" data-t="legal"></p></div></div>
+<script src="engine.js"></script><script src="config.js"></script><script src="app.js"></script>
+</body></html>

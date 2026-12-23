@@ -1,0 +1,2 @@
+{ "name": "inci-due", "private": true, "version": "0.1.0",
+  "scripts": { "rules": "python3 ops/build_rules.py", "build": "npm run rules && cp src/*.html src/*.js dist/", "test": "node --test test/engine.test.js", "start": "npx http-server dist -p 8080" } }
