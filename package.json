@@ -1,2 +1,24 @@
-{ "name": "inci-due", "private": true, "version": "0.1.0",
-  "scripts": { "rules": "python3 ops/build_rules.py", "build": "npm run rules && cp src/*.html src/*.js dist/", "test": "node --test test/engine.test.js", "start": "npx http-server dist -p 8080" } }
+{
+  "name": "inci-due",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Cosmetic ingredient checker for EU and US rules, with an MCP server",
+  "bin": {
+    "inci-due": "mcp/server.js"
+  },
+  "files": [
+    "mcp",
+    "src/engine.js",
+    "dist/rules.json"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "rules": "python3 ops/build_rules.py",
+    "site": "python3 ops/build_site.py",
+    "build": "npm run rules && npm run site",
+    "test": "node --test test/engine.test.js test/mcp.test.js && python3 test/test_refresh.py && python3 test/test_watch.py && python3 test/test_site.py",
+    "start": "npx http-server dist -p 8080"
+  }
+}

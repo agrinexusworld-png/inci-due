@@ -1,8 +1,16 @@
-/* Fill these after the Polar account exists. Empty = open beta, nothing is sold and nothing is gated. */
 window.APP_CONFIG = {
-  checkoutUrl: "",       // Polar checkout link
-  polarOrgId: "",        // Polar organization UUID, used only to check a licence key
-  feedbackUrl: "https://github.com/agrinexusworld-png/inci-due/issues/new",       // public issue page; empty hides the link
-  freeBatch: 5,          // products per batch without a licence, once selling starts
-  allowDownload: true    // false where the host blocks downloads and printing
+  "checkoutUrl": "",
+  "polarOrgId": "",
+  "priceText": "",
+  "counter": "",
+  "freeBatch": 5,
+  "allowDownload": true,
+  "feedbackUrl": "https://github.com/agrinexusworld-png/inci-due/issues/new",
+  "checked": {
+    "EU": "2026-12-23",
+    "WA": "2026-12-23",
+    "FED": "2026-12-23",
+    "CA": "2026-12-22",
+    "pending": []
+  }
 };

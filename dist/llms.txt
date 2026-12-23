@@ -1,0 +1,9 @@
+# INCI Due
+
+> Free screening of cosmetic ingredient lists (INCI) against EU Annexes II to VI, FDA, California and Washington rules, with start dates and last sale dates. Not legal advice.
+
+- [Upcoming deadlines](https://agrinexusworld-png.github.io/inci-due/deadlines.html)
+- [Calendar file](https://agrinexusworld-png.github.io/inci-due/deadlines.ics)
+- [Rule change feed](https://agrinexusworld-png.github.io/inci-due/feed.xml)
+- [Rule data, JSON](https://agrinexusworld-png.github.io/inci-due/rules.json)
+- [MCP server for AI assistants](https://agrinexusworld-png.github.io/inci-due/ai.html)

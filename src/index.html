@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>전성분 수출 마감 검사기</title>
+<title>INCI Due: EU and US cosmetic ingredient checker | 전성분 규제 마감 검사기</title>
+<link rel="icon" href="favicon.svg"><link rel="canonical" href="https://agrinexusworld-png.github.io/inci-due/"><link rel="alternate" type="application/atom+xml" href="feed.xml">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at; style-src 'unsafe-inline'; connect-src 'self' https://api.polar.sh https://*.goatcounter.com; img-src 'self' https://*.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Check a cosmetics ingredient list against EU and US rules, with start dates and last sale dates. 화장품 전성분 EU·미국 규정 검사.">
-<meta name="claude:search" content="A checker for cosmetic ingredient lists (INCI) against EU annexes II to VI, FDA, California and Washington rules. Paste one formula or a whole product table and see what is banned, over the limit or needs a label change, with the date each rule starts and the last day old stock may be sold. Rose and white page in Korean and English, with a deadline timeline. Also: INCI compliance checker, cosmetics regulation screening tool.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1c0a12);--ink:light-dark(#2b0f1c,#fbe9ea);--rose:light-dark(#f6c9c4,#4a1a2a);--panel:light-dark(#fff,#2a111b);--mute:light-dark(#6d4d59,#cfa9b2);--line:light-dark(#e6cfd2,#53303d);--ban:light-dark(#c2002b,#ff7d90);--over:light-dark(#a83d00,#ffa268);--check:light-dark(#7a5200,#f0c25a);--label:light-dark(#1b4f9c,#9cc3ff);--ok:light-dark(#2f5d50,#9ad8c4)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
 .rose{background:var(--rose)}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}header b{font-size:18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}header b{font-size:18px}nav{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 18px}nav a,.foot a{display:inline-flex;align-items:center;min-height:44px}.foot a{margin-right:18px}
 h1{font-size:clamp(28px,4.4vw,46px);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em;text-wrap:balance}
 h2{font-size:clamp(23px,3vw,32px);line-height:1.25;margin:0 0 14px;letter-spacing:-.01em}h3{font-size:18px;margin:0 0 6px}
 p{margin:0 0 12px;max-width:68ch}.small{font-size:14px;color:var(--mute)}
@@ -41,7 +41,7 @@ td b{white-space:nowrap}summary{cursor:pointer;color:var(--mute);font-size:14px;
 </head>
 <body>
 <div class="band rose"><div class="in">
-<header><b><span data-t="brand"></span> <span id="beta" class="small" data-t="beta" hidden></span></b><button id="lang" class="noprint"></button></header>
+<header><b><span data-t="brand"></span> <span id="beta" class="small" data-t="beta" hidden></span></b><nav class="noprint"><a data-p="deadlines.html" data-t="ndl"></a><a data-p="ai.html" data-t="nai"></a><button id="lang"></button></nav></header>
 <h1 data-t="h1"></h1><p data-t="lead" class="noprint"></p>
 <div class="two">
 <section class="card noprint"><label for="src" data-t="paste"></label>
@@ -64,11 +64,13 @@ td b{white-space:nowrap}summary{cursor:pointer;color:var(--mute);font-size:14px;
 <div class="row"><input type="file" id="file" accept=".csv,.tsv,.txt" hidden><button id="pick" data-t="pick"></button><button class="main" id="run" data-t="run"></button></div></section>
 <section class="card"><div class="scroll"><table><thead><tr><th data-t="b1"></th><th>EU</th><th data-t="us"></th><th data-t="b3"></th></tr></thead><tbody id="brows"></tbody></table></div>
 <div class="row" style="margin-top:14px"><button id="bcopy" data-t="copy"></button><button id="bdown" data-t="down"></button><span id="bsay" role="status"></span></div></section></div>
-<div id="pay" hidden style="margin-top:20px"><div class="row"><a id="buy" class="btn main" data-t="buy"></a><input type="text" id="key" style="max-width:320px" autocomplete="off"><button id="act" data-t="act"></button><span id="ksay" role="status"></span></div></div>
+<div id="pay" hidden style="margin-top:20px"><div class="row"><a id="buy" class="btn main" data-t="buy"></a><span id="price"></span><input type="text" id="key" aria-label="Licence key" style="max-width:320px" autocomplete="off"><button id="act" data-t="act"></button><span id="ksay" role="status"></span></div></div>
 </div></div>
 
 <div class="band"><div class="in"><h2 data-t="sh"></h2><div class="three" id="srcs"></div>
 <p id="fb" class="small noprint" style="margin-top:24px" hidden><a id="fblink" data-t="fb" target="_blank" rel="noopener"></a></p>
-<p class="small" style="margin-top:24px" data-t="legal"></p></div></div>
+<p class="small" style="margin-top:24px" data-t="legal"></p>
+<p class="small" id="checked"></p>
+<p class="small foot noprint"><a data-p="deadlines.html" data-t="ndl"></a><a href="deadlines.ics" data-t="ncal"></a><a data-p="ai.html" data-t="nai"></a><a data-p="terms.html" data-t="nterms"></a><a data-p="privacy.html" data-t="npriv"></a></p></div></div>
 <script src="engine.js"></script><script src="config.js"></script><script src="app.js"></script>
 </body></html>

@@ -1,0 +1,20 @@
+Check cosmetic ingredients from your AI assistant
+<p>INCI Due works as an MCP server, the open standard that lets assistants such as Claude use outside tools. Ask “Can I sell this cream in California next year?” and the assistant checks the ingredient list against the same rules as this site.</p>
+<h2>Set up</h2>
+<p>You need <a href="https://nodejs.org/">Node.js</a> 18 or later. Add this to your assistant's MCP settings:</p>
+<pre>{
+  "mcpServers": {
+    "inci-due": {
+      "command": "npx",
+      "args": ["-y", "github:{{repo}}"]
+    }
+  }
+}</pre>
+<p>In Claude Code, one line does it:</p>
+<pre>claude mcp add inci-due -- npx -y github:{{repo}}</pre>
+<h2>What it can do</h2>
+<ul><li><code>check_ingredients</code>: screens one ingredient list.</li><li><code>lookup_ingredient</code>: shows every rule for one ingredient.</li><li><code>upcoming_deadlines</code>: lists coming start dates and last sale dates.</li></ul>
+<h2>Updates and privacy</h2>
+<p>The server downloads the current rules from this site when it starts and once a day. The check itself runs on your computer. The server does not send your ingredient list anywhere, but the assistant you use does process what you type into it.</p>
+<h2>Rule data</h2>
+<p>The same data is available as <a href="{{site}}rules.json">JSON</a>, a <a href="{{site}}deadlines.ics">calendar</a> and a <a href="{{site}}feed.xml">feed</a>.</p>

@@ -8,6 +8,7 @@ R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R)
 class Refresh(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp()); R.ROOT = self.tmp; R.RAW = self.tmp
+        (self.tmp / "data").mkdir()
         for a in R.WIDTH:
             shutil.copy(ROOT / "data" / "raw" / f"annex_{a}.csv", self.tmp)
         self.txt = {a: (self.tmp / f"annex_{a}.csv").read_text(encoding="utf-8-sig") for a in R.WIDTH}

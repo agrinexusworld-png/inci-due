@@ -1,0 +1,101 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//INCI Due//Deadlines//EN
+X-WR-CALNAME:Cosmetic ingredient deadlines
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:2027-01-01-ca-ban@inci-due
+DTSTAMP:20261223T124845Z
+DTSTART;VALUE=DATE:20270101
+SUMMARY:California: Ban or limit starts (29)
+DESCRIPTION:Acetaldehyde\nAnthraquinone\nBasic Blue 3\nBasic Blue 7\nBasi
+ c Blue 9\nBasic Green 1\nBasic Green 4\nBasic Red 46\nBasic Violet 4\nBo
+ ric Acid\nButylphenyl Methylpropional\nChloroacetamide\nCyclohexylamine\
+ nCyclotetrasiloxane\nDisperse Blue 1\nDisperse Blue 3\nMea-Borate\nMusk 
+ Ambrette\nMusk Ketone\nMusk Xylene\nPhytonadione\nPyrogallol\nSodium Bor
+ ate\nSodium Perborate\nStyrene\nTricresyl Phosphate\nTrisodium Nta\nViny
+ l Acetate\nZinc Borate
+URL:https://agrinexusworld-png.github.io/inci-due/deadlines.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01-eu-start@inci-due
+DTSTAMP:20261223T124845Z
+DTSTART;VALUE=DATE:20270101
+SUMMARY:EU: Applies to new products (7)
+DESCRIPTION:Acetylated Vetiveria Zizanioides Root Extract\nAluminium-cont
+ aining ingredients\nBenzoic acid\, 2-[4-(diethylamino)-2-hydroxybenzoyl]
+ -\, hexylester\nBenzyl salicylate\nCitral\nTriphenyl Phosphate\nZinc Ace
+ tate
+URL:https://agrinexusworld-png.github.io/inci-due/deadlines.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01-wa-ban@inci-due
+DTSTAMP:20261223T124845Z
+DTSTART;VALUE=DATE:20270101
+SUMMARY:Washington State: Ban or limit starts (14)
+DESCRIPTION:2-BROMO-2-NITROPROPANE-1\,3-DIOL\n5-BROMO-5-NITRO-1\,3-DIOXAN
+ E\n7-ETHYLBICYCLOOXAZOLIDINE\nBenzylhemiformal\nDMDM Hydantoin\nDMHF\nDi
+ azolidinyl Urea\nDimethyl Oxazolidine\nImidazolidinyl Urea\nMethenamine\
+ nParaformaldehyde\nQUATERNIUM-15\nSodium Hydroxymethylglycinate\nTimonac
+ ic
+URL:https://agrinexusworld-png.github.io/inci-due/deadlines.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-01-eu-sell@inci-due
+DTSTAMP:20261223T124845Z
+DTSTART;VALUE=DATE:20270501
+SUMMARY:EU: Last day to sell existing stock (1)
+DESCRIPTION:Retinol
+URL:https://agrinexusworld-png.github.io/inci-due/deadlines.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-31-wa-sellwa@inci-due
+DTSTAMP:20261223T124845Z
+DTSTART;VALUE=DATE:20271231
+SUMMARY:Washington State: Last day for in-state retailers to sell existin
+ g stock (13)
+DESCRIPTION:2-BROMO-2-NITROPROPANE-1\,3-DIOL\n5-BROMO-5-NITRO-1\,3-DIOXAN
+ E\n7-ETHYLBICYCLOOXAZOLIDINE\nBenzylhemiformal\nDMDM Hydantoin\nDMHF\nDi
+ azolidinyl Urea\nDimethyl Oxazolidine\nImidazolidinyl Urea\nMethenamine\
+ nParaformaldehyde\nQUATERNIUM-15\nSodium Hydroxymethylglycinate
+URL:https://agrinexusworld-png.github.io/inci-due/deadlines.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-07-01-eu-sell@inci-due
+DTSTAMP:20261223T124845Z
+DTSTART;VALUE=DATE:20280701
+SUMMARY:EU: Last day to sell existing stock (7)
+DESCRIPTION:Acetylated Vetiveria Zizanioides Root Extract\nAluminium-cont
+ aining ingredients\nBenzoic acid\, 2-[4-(diethylamino)-2-hydroxybenzoyl]
+ -\, hexylester\nBenzyl salicylate\nCitral\nTriphenyl Phosphate\nZinc Ace
+ tate
+URL:https://agrinexusworld-png.github.io/inci-due/deadlines.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-07-31-eu-sell@inci-due
+DTSTAMP:20261223T124845Z
+DTSTART;VALUE=DATE:20280731
+SUMMARY:EU: Last day to sell existing stock (57)
+DESCRIPTION:3-Propylidenephthalide\n6-Methylcoumarin\nAcetyl Cedrene\nAlp
+ ha-Damascone/cis-Rose ketone 1/trans-Rose ketone 1\nAlpha-Terpinene\nAmy
+ l Salicylate\nAnethole\nBenzaldehyde\nBeta- Caryophyllene\nCamphor\nCana
+ nga Odorata Flower Extract\nCarvone\nCedrus Atlantica Bark Extract\nCinn
+ amomum Cassia Leaf Oil\nCinnamomum Zeylanicum Bark Oil\nCitrus Aurantium
+  Amara Flower Oil\nCitrus Aurantium Amara Peel Oil\nCitrus Aurantium Ber
+ gamia Peel Oil\nCitrus Limon Peel Oil\nCymbopogon Schoenanthus Oil\nDime
+ thyl Phenethyl Acetate\nEucalyptus Globulus Leaf Oil\nEugenia Caryophyll
+ us Leaf Oil\nGeranyl Acetate\nHexadecanolactone\nHexamethylindanopyran\n
+ Isoeugenyl Acetate\nJasminum Grandiflorum Flower Extract\nJuniperus Virg
+ iniana Oil\nLaurus Nobilis Leaf Oil\nLavandula Hybrida Oil\nLinalyl Acet
+ ate\nLippia citriodora absolute\nMETHYL SALICYLATE\nMentha Piperita Oil\
+ nMentha Viridis Leaf Oil\nMenthol\nMyroxylon Balsamum Pereirae Balsam Ex
+ tract\nNarcissus Poeticus Extract\nPelargonium Graveolens Flower Oil\nPh
+ enol\, 2-methoxy- 4-(2-propenyl)-\, acetate\nPinene\nPinus Mugo Leaf Oil
+ \nPinus Pumila Needle Extract\nPogostemon Cablin Oil\nRosa Damascena Flo
+ wer Oil\nSalicylaldehyde\nSantalol\nSantalum Album Oil\nSclareol\nTerpin
+ eol\nTerpinolene\nTetramethyl acetyloctahydronaphthalenes\nTrimethylbenz
+ enepropanol\nTrimethylcyclopentenyl Methylisopentenol\nTurpentine\nVanil
+ lin
+URL:https://agrinexusworld-png.github.io/inci-due/deadlines.html
+END:VEVENT
+END:VCALENDAR

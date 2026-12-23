@@ -5,7 +5,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 const d = new Date();
 const TODAY = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-let lang = store.get("lang") || "ko", tab = "all", rules, eng, res, batch = [], paid = false;
+let lang = store.get("lang") || ((navigator.language || "").startsWith("ko") ? "ko" : "en"), tab = "all", rules, eng, res, batch = [], paid = false;
 
 const SAMPLE = "Aqua, Glycerin, Butylene Glycol, Cyclotetrasiloxane, Niacinamide 5%, Retinol 0.3%, Zinc PCA 1.2%, Rosa Damascena Flower Oil 0.05%, Phenoxyethanol 0.9%, DMDM Hydantoin 0.2%, Tocopherol, Parfum";
 const SAMPLE_CSV = `product,ingredients,type
@@ -15,7 +15,7 @@ Daily SPF 50,"Aqua, Zinc Oxide 12%, Diethylamino Hydroxybenzoyl Hexyl Benzoate 4
 Night serum,"Aqua, Retinol 0.5%, Squalane, Kojic Acid 2%, Phenoxyethanol 0.8%",leave-on`;
 
 const T = {
-ko: { other: "English", brand: "INCI 마감", beta: "무료 베타", fb: "틀린 판정이나 필요한 기능 알려 주기 (공개 게시판입니다. 처방은 적지 마세요)", h1: "이 전성분, 유럽과 미국에서 언제까지 팔 수 있나요?", lead: "성분표를 붙여 넣으면 금지·한도·표기 문제를 날짜 순으로 보여 줍니다.",
+ko: { other: "English", brand: "INCI 마감", beta: "무료 베타", ndl: "마감 일정", ncal: "달력에 추가", nai: "AI 도구 연결", nterms: "이용약관", npriv: "개인정보 안내", chk: "공식 자료와 마지막으로 대조한 날", pend: (z) => `${z} 공식 원문이 바뀌어 검토하고 있습니다. 해당 지역의 결과가 최신이 아닐 수 있습니다.`, fb: "틀린 판정이나 필요한 기능 알려 주기 (공개 게시판입니다. 처방은 적지 마세요)", h1: "이 전성분, 유럽과 미국에서 언제까지 팔 수 있나요?", lead: "성분표를 붙여 넣으면 금지·한도·표기 문제를 날짜 순으로 보여 줍니다.",
  paste: "영문 전성분 (함량은 아는 것만, 예: Retinol 0.3%)", rinse: "씻어내는 제품", sun: "미국에 자외선차단제로 판매", dye: "염모제", go: "검사하기", clear: "비우기",
  private: "처방은 이 브라우저 안에서만 계산되며 서버로 보내지 않습니다. 처음 보이는 성분표는 예시입니다.", dl: "다가오는 마감", c1: "성분", c2: "판정", c3: "이유와 할 일", c4: "적용 시점",
  copy: "표 복사", print: "인쇄 / PDF", down: "CSV 내려받기", bh: "제품 전체를 한 번에", bp: "제품이 많다면 표로 넣으세요. 가장 급한 제품부터 정렬됩니다.", bl: "CSV: 제품명, 전성분, 유형(rinse-off / sunscreen / hair dye)", pick: "파일 선택", run: "전체 검사",
@@ -24,9 +24,9 @@ ko: { other: "English", brand: "INCI 마감", beta: "무료 베타", fb: "틀린
  st: { ban: "금지", over: "한도 초과", check: "확인 필요", label: "표기 수정", ok: "통과" }, all: "전체", now: "지금 적용", later: "예정", euNow: "유럽 신규 출시", usNow: "미국 판매",
  n: (n) => n ? `확인할 항목 ${n}건` : "걸리는 항목이 없습니다", none: "이 성분표에 예정된 마감이 없습니다.", copied: "복사했습니다", nocopy: "복사가 막혀 있습니다. 표를 직접 선택해 주세요.",
  unk: "사전에서 찾지 못한 이름", unkp: "철자를 고치거나 INCI 공식 명칭으로 바꿔 다시 검사하세요. 이 성분은 검사되지 않았습니다.", sug: "혹시", fix: "바꾸기",
- from: "부터", inforce: "시행 중", sell: "기존 재고는 이 날까지", stop: "기존 재고 판매 종료", start: "신규 제품에 적용 시작", startUS: "판매 금지·제한 시작", scentAll: "향료·정유의 알레르겐 표시",
+ from: "부터", inforce: "시행 중", sell: "기존 재고는 이 날까지", stop: "기존 재고 판매 종료", stopWa: "주내 소매점의 기존 재고 판매 종료", sellWa: "주내 소매점은 기존 재고를 이 날까지", start: "신규 제품에 적용 시작", startUS: "판매 금지·제한 시작", scentAll: "향료·정유의 알레르겐 표시",
  zone: { EU: "유럽", FED: "미국 연방", CA: "캘리포니아", WA: "워싱턴주", UV: "미국 연방" }, more: "규정 원문", limited: (n) => `이용권 없이는 ${n}개까지 검사합니다.`, bad: "유효하지 않은 키입니다.", good: "이용권이 적용되었습니다.", neterr: "확인 서버에 연결하지 못했습니다. 잠시 후 다시 시도하세요.", empty: "제품명과 전성분이 있는 행을 찾지 못했습니다." },
-en: { other: "한국어", brand: "INCI Due", beta: "Free beta", fb: "Report a wrong result or request a feature (public board, please leave formulas out)", h1: "How long can you sell this formula in the EU and US?", lead: "Paste an ingredient list and see bans, limits and label fixes in date order.",
+en: { other: "한국어", brand: "INCI Due", beta: "Free beta", ndl: "Deadlines", ncal: "Add to calendar", nai: "For AI tools", nterms: "Terms", npriv: "Privacy", chk: "Checked against official sources", pend: (z) => `The official text for ${z} changed and is being reviewed. Results for it may be out of date.`, fb: "Report a wrong result or request a feature (public board, please leave formulas out)", h1: "How long can you sell this formula in the EU and US?", lead: "Paste an ingredient list and see bans, limits and label fixes in date order.",
  paste: "INCI list (add % where you know it, e.g. Retinol 0.3%)", rinse: "Rinse-off product", sun: "Sold as a sunscreen in the US", dye: "Hair dye", go: "Check", clear: "Clear",
  private: "The formula is checked inside this browser and is never sent to a server. The list shown at first is a sample.", dl: "Coming deadlines", c1: "Ingredient", c2: "Result", c3: "Why, and what to do", c4: "When",
  copy: "Copy table", print: "Print / PDF", down: "Download CSV", bh: "Your whole range at once", bp: "Paste a table of products. The most urgent ones come first.", bl: "CSV: product, ingredients, type (rinse-off / sunscreen / hair dye)", pick: "Choose file", run: "Check all",
@@ -35,7 +35,7 @@ en: { other: "한국어", brand: "INCI Due", beta: "Free beta", fb: "Report a wr
  st: { ban: "Banned", over: "Over limit", check: "Needs review", label: "Fix label", ok: "Pass" }, all: "All", now: "In force", later: "Upcoming", euNow: "New launch in the EU", usNow: "Sale in the US",
  n: (n) => n ? `${n} item${n > 1 ? "s" : ""} to look at` : "Nothing flagged", none: "No upcoming deadline for this list.", copied: "Copied", nocopy: "Copying is blocked here. Select the table by hand.",
  unk: "Names not in the dictionary", unkp: "Fix the spelling or use the official INCI name, then check again. These were not screened.", sug: "Did you mean", fix: "Replace",
- from: "from", inforce: "In force", sell: "Existing stock until", stop: "Last day for existing stock", start: "Applies to new products", startUS: "Ban or limit starts", scentAll: "Allergen labelling for fragrance and essential oils",
+ from: "from", inforce: "In force", sell: "Existing stock until", stop: "Last day for existing stock", stopWa: "Last day for in-state retailers to sell existing stock", sellWa: "In-state retailers may sell existing stock until", start: "Applies to new products", startUS: "Ban or limit starts", scentAll: "Allergen labelling for fragrance and essential oils",
  zone: { EU: "EU", FED: "US federal", CA: "California", WA: "Washington State", UV: "US federal" }, more: "Text of the rule", limited: (n) => `Up to ${n} products without a licence.`, bad: "This key is not valid.", good: "Licence applied.", neterr: "Could not reach the licence server. Try again shortly.", empty: "No rows with a product name and ingredients were found." } };
 const t = (k) => T[lang][k];
 
@@ -69,7 +69,7 @@ function why(f) {
 }
 function when(f) {
   const s = [f.from ? (f.from > TODAY ? (lang === "ko" ? `${f.from}${t("from")}` : `${t("from")} ${f.from}`) : t("inforce")) : t("inforce")];
-  if (f.sellUntil && f.sellUntil !== f.from && f.sellUntil >= TODAY) s.push(`${t("sell")} ${f.sellUntil}`);
+  if (f.sellUntil && f.sellUntil !== f.from && f.sellUntil >= TODAY) s.push(`${t(f.zone === "WA" ? "sellWa" : "sell")} ${f.sellUntil}`);
   return s;
 }
 const cite = (f) => {
@@ -92,6 +92,9 @@ function draw() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach((n) => { n.textContent = t(n.dataset.t); });
   $("lang").textContent = t("other");
+  document.querySelectorAll("[data-p]").forEach((n) => { n.href = (lang === "ko" ? "ko/" : "") + n.dataset.p; });
+  const { pending, ...seen } = cfg.checked;
+  $("checked").innerHTML = `${t("chk")}: ${Object.entries(seen).map(([z, day]) => `${t("zone")[z]} ${esc(day)}`).join(", ")}` + (pending.length ? `<br><b>${esc(t("pend")(pending.map((z) => t("zone")[z]).join(", ")))}</b>` : "");
   if (!res) return;
   $("marks").innerHTML = [["EU", "euNow"], ["US", "usNow"]].map(([m, k]) => {
     const v = eng.verdict(res, m, TODAY);
@@ -100,7 +103,7 @@ function draw() {
   const dl = eng.deadlines(res.findings, TODAY);
   $("line").innerHTML = dl.map((g) => {
     const days = Math.round((Date.parse(g.date) - Date.parse(TODAY)) / 864e5);
-    const act = g.type === "sell" ? t("stop") : g.zone === "EU" ? t("start") : t("startUS");
+    const act = g.type === "sell" ? t(g.zone === "WA" ? "stopWa" : "stop") : g.zone === "EU" ? t("start") : t("startUS");
     return `<li><time datetime="${g.date}">${g.date}<span>D-${days}</span></time><p><b class="${g.worst}">${t("zone")[g.zone]}</b> ${act}<br>${g.names.map((n) => n === "*" ? t("scentAll") : esc(n)).join(", ")}</p></li>`;
   }).join("") || `<li style="display:block">${t("none")}</li>`;
   const all = res.findings.filter((f) => f.status !== "ok"), soon = all.filter((f) => eng.phase(f, TODAY) === "soon").length;
@@ -183,8 +186,12 @@ $("act").onclick = () => apply($("key").value.trim());
 if (!cfg.allowDownload) { $("print").hidden = $("bdown").hidden = true; $("print").style.display = $("bdown").style.display = "none"; }
 $("beta").hidden = !!cfg.checkoutUrl;
 if (cfg.feedbackUrl) { $("fb").hidden = false; $("fblink").href = cfg.feedbackUrl; }
-if (cfg.checkoutUrl) { $("pay").hidden = false; $("buy").href = cfg.checkoutUrl; if (store.get("key")) apply(store.get("key"), true); }
-$("src").value = store.get("src") || SAMPLE;
+if (cfg.checkoutUrl) { $("pay").hidden = false; $("buy").href = cfg.checkoutUrl; $("price").textContent = cfg.priceText; if (store.get("key")) apply(store.get("key"), true); }
+if (cfg.counter) { const c = document.createElement("script"); c.async = true; c.src = "https://gc.zgo.at/count.js"; c.dataset.goatcounter = `https://${cfg.counter}.goatcounter.com/count`; document.head.append(c); }
+// A name after # comes from an ingredient page. The part after # is never sent to a server.
+let asked = "";
+try { asked = location.hash.startsWith("#i=") ? decodeURIComponent(location.hash.slice(3)) : ""; } catch {}
+$("src").value = asked || store.get("src") || SAMPLE;
 $("csv").value = SAMPLE_CSV;
 draw();
 fetch("rules.json").then((r) => { if (!r.ok) throw 0; return r.json(); }).then((j) => { rules = j; eng = InciEngine.create(j); check(); runBatch(); })

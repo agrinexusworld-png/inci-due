@@ -16,16 +16,21 @@ jobs:
       - id: pull
         if: github.event_name != 'push'
         run: |
-          set +e; python3 ops/refresh.py; code=$?
-          [ $code = 10 ] && echo "changed=1" >> "$GITHUB_OUTPUT" && exit 0
-          exit $code
-      - run: npm run build && npm test && python3 test/test_refresh.py
-      - if: steps.pull.outputs.changed == '1'
-        env: { GH_TOKEN: "${{ github.token }}" }
+          rm -f changes.md; set +e
+          python3 ops/refresh.py; eu=$?
+          python3 ops/watch_us.py; us=$?
+          [ $eu = 10 ] || [ $us = 10 ] && echo "changed=1" >> "$GITHUB_OUTPUT"
+          for code in $eu $us; do [ $code = 0 ] || [ $code = 10 ] || exit $code; done
+          exit 0
+      - run: npm run build && npm test
+      # Commits every week, so the site shows when the sources were last checked.
+      - if: github.event_name != 'push'
         run: |
           git config user.name rule-bot; git config user.email rule-bot@users.noreply.github.com
-          git add data dist && git commit -m "Refresh EU annexes" && git push
-          gh issue create --title "EU rule change $(date +%F)" --body-file changes.md
+          git add data dist && git commit -m "Weekly rule check" && git push
+      - if: steps.pull.outputs.changed == '1'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh issue create --title "Rule change $(date +%F)" --body-file changes.md
       # Pages needs a public repository on the free plan, so a private copy only refreshes and tests.
       - if: ${{ !github.event.repository.private }}
         uses: actions/upload-pages-artifact@v3
